@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Profil Cita-Cita | Farrel Nur Asrafi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:radial-gradient(circle at top,#0f3c4c,#06141a);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* CINEMATIC INTRO */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d') center/cover;
+  opacity:0.15;
+  animation:zoom 20s infinite alternate;
+}
+
+.hero h1{
+  font-size:3em;
+  z-index:2;
+  animation:titleReveal 2s ease;
+}
+
+.hero span{
+  color:#00eaff;
+}
+
+.hero p{
+  max-width:600px;
+  opacity:.85;
+  z-index:2;
+  animation:fadeUp 3s ease;
+}
+
+.scroll{
+  margin-top:40px;
+  font-size:14px;
+  opacity:.7;
+  animation:float 2s infinite;
+}
+
+/* LIGHT ORBS */
+.orb{
+  position:absolute;
+  width:200px;
+  height:200px;
+  background:#00eaff;
+  filter:blur(120px);
+  opacity:.25;
+  animation:orbMove 15s infinite alternate;
+}
+
+/* CONTENT */
+.section{
+  padding:80px 10%;
+}
+
+.section h2{
+  font-size:2em;
+  color:#00eaff;
+  margin-bottom:20px;
+}
+
+.section p{
+  line-height:1.9;
+  opacity:.9;
+}
+
+/* CARD GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+  margin-top:40px;
+}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  border-radius:25px;
+  padding:30px;
+  backdrop-filter:blur(15px);
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+  transition:.5s;
+  animation:fadeUp 1.5s ease;
+}
+
+.card:hover{
+  transform:translateY(-15px) scale(1.05);
+  box-shadow:0 30px 80px rgba(0,234,255,.5);
+}
+
+/* CHARACTER */
+.character{
+  position:fixed;
+  bottom:20px;
+  left:-150px;
+  width:130px;
+  animation:walkAcross 12s infinite;
+  z-index:20;
+}
+
+.head{
+  width:70px;height:70px;
+  background:#ffcc99;
+  border-radius:50%;
+  margin:auto;
+  position:relative;
+}
+
+.eye{
+  width:8px;height:8px;
+  background:black;
+  border-radius:50%;
+  position:absolute;
+  top:25px;
+  animation:blink 4s infinite;
+}
+.eye.left{left:18px;}
+.eye.right{right:18px;}
+
+.body{
+  width:80px;height:90px;
+  background:#00eaff;
+  border-radius:15px;
+  margin:auto;
+  position:relative;
+}
+
+.arm{
+  width:14px;height:55px;
+  background:#ffcc99;
+  position:absolute;
+  top:10px;
+  border-radius:10px;
+  transform-origin:top;
+  animation:wave 2s infinite;
+}
+.arm.left{left:-14px;}
+.arm.right{right:-14px;animation-delay:1s;}
+
+.leg{
+  width:16px;height:45px;
+  background:#222;
+  position:absolute;
+  bottom:-45px;
+  border-radius:10px;
+  animation:walk 1s infinite alternate;
+}
+.leg.left{left:15px;}
+.leg.right{right:15px;animation-delay:.5s;}
+
+footer{
+  text-align:center;
+  padding:40px;
+  opacity:.6;
+  font-size:14px;
+}
+
+/* ANIMATIONS */
+@keyframes titleReveal{
+  from{opacity:0;letter-spacing:10px}
+  to{opacity:1;letter-spacing:2px}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes zoom{
+  from{transform:scale(1)}
+  to{transform:scale(1.2)}
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+@keyframes orbMove{
+  from{transform:translate(-50px,-50px)}
+  to{transform:translate(50px,50px)}
+}
+@keyframes walkAcross{
+  0%{left:-150px}
+  50%{left:calc(100% - 150px)}
+  100%{left:-150px}
+}
+@keyframes wave{
+  0%,100%{transform:rotate(0)}
+  50%{transform:rotate(30deg)}
+}
+@keyframes walk{
+  from{transform:rotate(10deg)}
+  to{transform:rotate(-10deg)}
+}
+@keyframes blink{
+  0%,90%,100%{height:8px}
+  95%{height:2px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <div class="orb"></div>
+  <h1>Profil Cita-Cita<br><span>Farrel Nur Asrafi</span></h1>
+  <p>
+    Website ini menjelaskan cita-cita, proses, tantangan, dan solusi yang saya
+    rancang sebagai langkah awal menuju masa depan di dunia bisnis.
+  </p>
+  <div class="scroll">⬇ Scroll untuk melihat lebih lanjut</div>
+</div>
+
+<div class="section">
+  <h2>🚀 Cita-cita Setelah Lulus SMA</h2>
+  <p>
+    Setelah lulus SMA, saya bercita-cita menjadi seorang pebisnis yang mandiri,
+    inovatif, dan berwawasan luas. Dunia bisnis memberikan ruang bagi kreativitas,
+    kepemimpinan, dan kemampuan mengambil keputusan. Saya ingin membangun usaha
+    yang tidak hanya menguntungkan secara finansial, tetapi juga memberikan
+    manfaat bagi masyarakat sekitar.
+  </p>
+</div>
+
+<div class="section">
+  <h2>📚 Upaya Mewujudkan Cita-cita</h2>
+  <p>
+    Untuk mewujudkan cita-cita tersebut, saya mulai mempersiapkan diri sejak dini
+    dengan mempelajari dasar kewirausahaan, manajemen keuangan, serta pemasaran
+    digital. Saya juga berusaha melatih keterampilan komunikasi, disiplin,
+    tanggung jawab, dan keberanian mengambil risiko melalui pengalaman usaha
+    sederhana.
+  </p>
+</div>
+
+<div class="section">
+  <h2>⚖️ Dukungan & Kendala</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🤝 Dukungan</h3>
+      <p>
+        Saya mendapatkan dukungan moral dari keluarga dan teman-teman yang selalu
+        memberikan motivasi serta semangat untuk terus berkembang.
+      </p>
+    </div>
+    <div class="card">
+      <h3>🚧 Kendala</h3>
+      <p>
+        Kendala utama yang saya hadapi adalah keterbatasan modal, minimnya
+        pengalaman, serta rasa takut gagal saat memulai usaha.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>💡 Solusi Mengatasi Kendala</h2>
+  <p>
+    Solusi yang saya lakukan adalah memulai usaha dari skala kecil, terus belajar
+    dari berbagai sumber, mengelola keuangan dengan bijak, serta menjadikan setiap
+    kegagalan sebagai pengalaman berharga untuk berkembang lebih baik.
+  </p>
+</div>
+
+<!-- CHARACTER -->
+<div class="character">
+  <div class="head">
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+  </div>
+  <div class="body">
+    <div class="arm left"></div>
+    <div class="arm right"></div>
+    <div class="leg left"></div>
+    <div class="leg right"></div>
+  </div>
+</div>
+
+<footer>
+  © 2026 | Website Tugas Sekolah | Farrel Nur Asrafi
+</footer>
+
+</body>
+</html>
